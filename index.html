@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMeal — One Saved Meal, One Step Closer to a Greener Planet</title>
+  <meta name="description" content="EcoMeal — One Saved Meal, One Step Closer to a Greener Planet.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 0 10 24' fill='none' stroke='%23E8A33D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6.5 2v7c0 1.1.9 2 2 2h3a2 2 0 0 0 2-2V2'/%3E%3Cpath d='M10 2v20'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Tautan lompat untuk pengguna keyboard (aksesibilitas) -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ===== Navbar ===== -->
+  <header class="site-header">
+    <a href="#home" class="brand">
+      <svg class="brand-icon" viewBox="5 0 10 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M6.5 2v7c0 1.1.9 2 2 2h3a2 2 0 0 0 2-2V2"/>
+        <path d="M10 2v20"/>
+      </svg>
+      <span>EcoMeal</span>
+    </a>
+
+    <!-- Checkbox untuk menu hamburger (mobile, tanpa JavaScript) -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#home" class="is-active">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#product">Product</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#join">Join Us</a>
+    </nav>
+
+    <a href="#" class="avatar" aria-label="User profile">
+      <span class="avatar-initial" aria-hidden="true">M</span>
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile photo" onerror="this.remove()">
+    </a>
+
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Open / close menu">
+      <span></span>
+    </label>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ===== Hero full-screen ===== -->
+    <section class="hero" id="home">
+      <!-- Bingkai bertekstur di tepi layar -->
+      <div class="hero-frame" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <h1 class="wordmark" aria-label="EcoMeal">
+          Ec<span class="wordmark-fork" aria-hidden="true">
+            <svg viewBox="5 0 10 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6.5 2v7c0 1.1.9 2 2 2h3a2 2 0 0 0 2-2V2"/>
+              <path d="M10 2v20"/>
+            </svg>
+          </span>Meal
+        </h1>
+
+        <p class="tagline">One Saved Meal, One Step Closer to a Greener Planet.</p>
+
+        <a href="#join" class="btn-join">Join Us</a>
+
+        <ul class="socials">
+          <li>
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Tentang Kami ===== -->
+    <section class="about section" id="about">
+      <div class="about-grid">
+        <div class="about-media reveal">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=70"
+               alt="Fresh produce at a local market" width="900" height="675" loading="lazy">
+        </div>
+
+        <div class="about-copy reveal" style="--reveal-delay: .12s">
+          <p class="kicker">About Us</p>
+          <h2 class="section-title">Good food deserves a second chance</h2>
+          <p>Every day, perfectly edible food is thrown away simply because it looks a little different, was ordered in excess, or nears its best-before date. EcoMeal partners with local groceries, bakeries, and restaurants to rescue that surplus and get it to your door at a friendlier price.</p>
+          <p>One Saved Meal, One Step Closer to a Greener Planet — that is not just a tagline. Every box you rescue keeps good food out of landfills and CO₂ out of the sky.</p>
+
+          <ul class="stats">
+            <li class="stat">
+              <span class="stat-number" data-count="128500" data-suffix="+">128,500+</span>
+              <span class="stat-label">Meals Rescued</span>
+            </li>
+            <li class="stat">
+              <span class="stat-number" data-count="42300">42,300</span>
+              <span class="stat-label">kg of Food Saved</span>
+            </li>
+            <li class="stat">
+              <span class="stat-number" data-count="96">96</span>
+              <span class="stat-label">Partner Stores</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Produk: paket makanan surplus ===== -->
+    <section class="product section" id="product">
+      <div class="section-head reveal">
+        <p class="kicker">Our Packages</p>
+        <h2 class="section-title">Rescue a box, save a meal</h2>
+        <p class="section-lede">Each package is packed daily from real surplus. What is inside varies with what our partners rescue — that is the charm, and the savings.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-img">
+            <span class="card-badge">Best Seller</span>
+            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=70"
+                 alt="A pile of fresh surplus produce waiting to be rescued" width="600" height="375" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>Mystery Surprise Box</h3>
+            <p class="card-desc">The day's best surplus from nearby stores in one surprise box. You never know what you will get — only that you will pay about a third of retail value.</p>
+            <p class="card-price-line">
+              <s class="card-price-old">Rp 240.000</s>
+              <strong class="card-price">Rp 79.000</strong>
+            </p>
+            <button type="button" class="btn-join btn-rescue btn-join--block">Rescue This Box</button>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--reveal-delay: .1s">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=70"
+                 alt="Seasonal fresh fruits and vegetables" width="600" height="375" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>Fresh Fruit &amp; Veg Box</h3>
+            <p class="card-desc">Seasonal fruits and vegetables that are perfectly fresh but surplus to shelf needs. Great for families who cook at home.</p>
+            <p class="card-price-line">
+              <s class="card-price-old">Rp 180.000</s>
+              <strong class="card-price">Rp 65.000</strong>
+            </p>
+            <button type="button" class="btn-join btn-rescue btn-join--block">Rescue This Box</button>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--reveal-delay: .2s">
+          <div class="card-img">
+            <span class="card-badge">New</span>
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=70"
+                 alt="Artisan breads and pastries at the end of the day" width="600" height="375" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>Bakery &amp; Pastry Bag</h3>
+            <p class="card-desc">End-of-day artisan breads and pastries, baked that very morning. Best enjoyed tonight — or toasted tomorrow.</p>
+            <p class="card-price-line">
+              <s class="card-price-old">Rp 150.000</s>
+              <strong class="card-price">Rp 45.000</strong>
+            </p>
+            <button type="button" class="btn-join btn-rescue btn-join--block">Rescue This Box</button>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--reveal-delay: .3s">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=70"
+                 alt="Two ready-to-eat meals packed fresh" width="600" height="375" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>Ready Meals Duo</h3>
+            <p class="card-desc">Two chef-prepared meals approaching their best-before date, chilled and ready to heat. Lunch and dinner, sorted.</p>
+            <p class="card-price-line">
+              <s class="card-price-old">Rp 220.000</s>
+              <strong class="card-price">Rp 89.000</strong>
+            </p>
+            <button type="button" class="btn-join btn-rescue btn-join--block">Rescue This Box</button>
+          </div>
+        </article>
+
+        <!-- Kartu tambahan: buka form untuk menambah menu sendiri -->
+        <button type="button" class="card card-add" id="open-add-menu">
+          <span class="card-add-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </span>
+          <span class="card-add-text">Add Your Own Menu</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Kontak ===== -->
+    <section class="contact section" id="contact">
+      <div class="section-head reveal">
+        <p class="kicker">Contact Us</p>
+        <h2 class="section-title">Say hello — we actually reply</h2>
+      </div>
+
+      <div class="contact-grid">
+        <ul class="contact-info reveal">
+          <li>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Visit Us</strong>
+              <span>Jl. Merdeka No. 12, Bandung</span>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m2 7 10 6 10-6"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Email</strong>
+              <span>hello@ecomeal.id</span>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/>
+              </svg>
+            </span>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>+62 812-3456-7890</span>
+            </div>
+          </li>
+          <li>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Hours</strong>
+              <span>Mon–Sat, 08.00–20.00 WIB</span>
+            </div>
+          </li>
+        </ul>
+
+        <form id="contact-form" class="contact-form reveal" style="--reveal-delay: .12s" novalidate>
+          <div class="form-field">
+            <label for="cf-name">Full Name</label>
+            <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="Your name" aria-describedby="cf-name-msg">
+            <p class="form-msg" id="cf-name-msg" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="cf-email-msg">
+            <p class="form-msg" id="cf-email-msg" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" placeholder="Tell us how we can help" aria-describedby="cf-message-msg"></textarea>
+            <p class="form-msg" id="cf-message-msg" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn-join">Send Message</button>
+          <p class="form-success" role="status"></p>
+          <p class="form-note">Demo form — nothing is sent.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Join (keanggotaan) ===== -->
+    <section class="join section" id="join">
+      <div class="join-panel reveal">
+        <p class="kicker">Membership</p>
+        <h2 class="section-title">Join the rescue movement</h2>
+        <p class="section-lede">Become an EcoMeal member and get first pick of daily boxes, member-only prices, and invites to community food-rescue events.</p>
+
+        <ul class="join-benefits">
+          <li>Up to 70% off retail price on every box</li>
+          <li>First access to Mystery Boxes before they sell out</li>
+          <li>A monthly impact report showing the waste you prevented</li>
+        </ul>
+
+        <form id="join-form" class="join-form" novalidate>
+          <div class="form-field">
+            <label class="visually-hidden" for="jf-email">Email address</label>
+            <input type="email" id="jf-email" name="email" autocomplete="email" placeholder="Enter your email address" aria-describedby="jf-email-msg">
+            <p class="form-msg" id="jf-email-msg" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn-join">Join Us — It's Free</button>
+        </form>
+
+        <p class="form-success" role="status"></p>
+        <p class="form-note">Demo form — nothing is sent.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <svg class="brand-icon" viewBox="5 0 10 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M6.5 2v7c0 1.1.9 2 2 2h3a2 2 0 0 0 2-2V2"/>
+              <path d="M10 2v20"/>
+            </svg>
+            <span>EcoMeal</span>
+          </a>
+          <p>One Saved Meal, One Step Closer to a Greener Planet.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <h3 class="footer-heading">Explore</h3>
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#product">Product</a>
+          <a href="#contact">Contact Us</a>
+          <a href="#join">Join Us</a>
+        </nav>
+
+        <div class="footer-social">
+          <h3 class="footer-heading">Follow Us</h3>
+          <ul class="socials">
+            <li>
+              <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-copy">© <span id="year">2026</span> EcoMeal. All rights reserved.</p>
+  </footer>
+
+  <!-- ===== Modal: tambah menu makanan sendiri ===== -->
+  <div class="modal" id="add-menu-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="add-menu-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <h3 class="modal-title" id="add-menu-title">Add Your Own Menu</h3>
+      <p class="modal-lede">Your menus are saved in this browser and will still be here the next time you open this page.</p>
+
+      <form id="add-menu-form" novalidate>
+        <div class="form-field">
+          <label for="am-name">Menu Name</label>
+          <input type="text" id="am-name" placeholder="e.g. Grandma's Rendang Box" aria-describedby="am-name-msg">
+          <p class="form-msg" id="am-name-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="am-desc">Description</label>
+          <textarea id="am-desc" rows="3" placeholder="What makes this menu special?" aria-describedby="am-desc-msg"></textarea>
+          <p class="form-msg" id="am-desc-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="am-old-price">Old Price (Rp)</label>
+            <input type="number" id="am-old-price" min="0" step="500" placeholder="240000">
+            <p class="form-msg" id="am-old-price-msg" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="am-price">Price (Rp)</label>
+            <input type="number" id="am-price" min="0" step="500" placeholder="79000" aria-describedby="am-price-msg">
+            <p class="form-msg" id="am-price-msg" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="am-img">Image URL (optional)</label>
+          <input type="url" id="am-img" placeholder="https://images.unsplash.com/…" aria-describedby="am-img-msg">
+          <p class="form-msg" id="am-img-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="am-badge">Badge (optional)</label>
+          <input type="text" id="am-badge" maxlength="20" placeholder="e.g. New, Favorite">
+        </div>
+
+        <button type="submit" class="btn-join btn-join--block">Add Menu</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

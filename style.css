@@ -1,0 +1,1192 @@
+/* ============================================================
+   EcoMeal — Home Page
+   Palette : amber #E8A33D | rust #A8420E | white
+   Font    : Poppins (Google Fonts)
+   ============================================================ */
+
+:root {
+  --amber:      #E8A33D;
+  --rust:       #A8420E;
+  --rust-dark:  #8F3607;
+  --white:      #FFFFFF;
+  --ink:        #170F08;
+  --header-h:   84px;
+}
+
+/* ---------- Dasar ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--ink);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* ---------- Navbar ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: var(--header-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* logo kiri | menu tengah | avatar kanan */
+  align-items: center;
+  padding: 0 3rem;
+}
+
+.brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+
+.brand-icon {
+  width: 15px;
+  height: 26px;
+  color: var(--amber);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+}
+
+.site-nav a {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  transition: color 0.25s ease;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.is-active {
+  color: var(--amber);
+}
+
+.site-nav a:hover::after,
+.site-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Avatar bulat dengan inisial sbg cadangan bila foto gagal dimuat */
+.avatar {
+  justify-self: end;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  background-color: var(--rust);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 4px rgba(232, 163, 61, 0.35);
+}
+
+.avatar-initial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(20, 13, 7, 0.52), rgba(20, 13, 7, 0.42)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=2000&q=80");
+  background-size: cover;
+  background-position: center;
+  background-color: #2B1A0D; /* cadangan bila foto tak termuat */
+  overflow: hidden;
+}
+
+/* Bingkai bertekstur di tepi layar + vignette lembut */
+.hero-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border: 16px solid rgba(18, 12, 7, 0.55);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+    inset 0 0 130px rgba(0, 0, 0, 0.55);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--header-h) + 1rem) 1.5rem 2rem;
+}
+
+/* Wordmark besar — huruf "o" digantikan ikon garpu */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(3.2rem, 11vw, 7.5rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--amber);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+}
+
+.wordmark-fork {
+  display: inline-flex;
+  align-items: center;
+  height: 0.72em;
+  margin: 0 0.04em;
+}
+
+.wordmark-fork svg {
+  height: 100%;
+  width: auto;
+}
+
+.tagline {
+  max-width: 36ch;
+  margin: 1.6rem 0 2.6rem;
+  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--white);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* Tombol CTA */
+.btn-join {
+  display: inline-block;
+  padding: 0.95rem 3.4rem;
+  border-radius: 10px;
+  background-color: var(--rust);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: 0 10px 28px rgba(168, 66, 14, 0.45);
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-join:hover {
+  background-color: var(--rust-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(168, 66, 14, 0.55);
+}
+
+/* Ikon sosial media */
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 1.9rem;
+  margin-top: 3rem;
+}
+
+.socials a {
+  display: inline-flex;
+  color: var(--white);
+  opacity: 0.9;
+  transition: color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+}
+
+.socials a:hover {
+  color: var(--amber);
+  opacity: 1;
+  transform: translateY(-3px) scale(1.12);
+}
+
+.socials svg {
+  width: 23px;
+  height: 23px;
+}
+
+/* ---------- Animasi masuk ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content > * {
+  animation: rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero-content > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.24s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.36s; }
+
+/* ---------- Responsif (mobile) ---------- */
+.nav-toggle,
+.nav-toggle-label {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 0 1.4rem;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    margin-left: auto;
+  }
+
+  /* Tombol hamburger (3 garis) */
+  .nav-toggle-label {
+    display: block;
+    position: relative;
+    width: 30px;
+    height: 22px;
+    cursor: pointer;
+    z-index: 12;
+  }
+
+  .nav-toggle-label span,
+  .nav-toggle-label span::before,
+  .nav-toggle-label span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--white);
+    transition: transform 0.3s ease, opacity 0.3s ease, top 0.3s ease;
+  }
+
+  .nav-toggle-label span { top: 10px; }
+  .nav-toggle-label span::before { top: -8px; }
+  .nav-toggle-label span::after { top: 8px; }
+
+  /* Berubah jadi tanda X saat menu terbuka */
+  .nav-toggle:checked ~ .nav-toggle-label span { background-color: transparent; }
+  .nav-toggle:checked ~ .nav-toggle-label span::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+  .nav-toggle:checked ~ .nav-toggle-label span::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  /* Panel menu turun di bawah header */
+  .site-nav {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    z-index: 11;
+    flex-direction: column;
+    gap: 1.3rem;
+    padding: 1.9rem 1.5rem 2.3rem;
+    background-color: rgba(20, 13, 7, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+
+  .nav-toggle:checked ~ .site-nav {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .site-nav a::after {
+    display: none;
+  }
+
+  .hero-frame {
+    border-width: 10px;
+  }
+
+  .socials {
+    margin-top: 2.4rem;
+  }
+}
+
+/* Hormati preferensi pengurangan gerak */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   Tambahan — Versi Jadi
+   Bagian baru: About, Product, Contact, Join, Footer + interaksi JS
+   ============================================================ */
+
+/* ---------- Token & utilitas tambahan ---------- */
+:root {
+  --surface: #221709;                 /* latar kartu (ink yang sedikit lebih terang) */
+  --line:    rgba(255, 255, 255, 0.14);
+  --muted:   rgba(255, 255, 255, 0.72);
+  --error:   #E5533C;                 /* sukses memakai --amber */
+}
+
+/* Semua section berjarak aman dari header tetap saat di-scroll */
+section[id] {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+/* Header berubah gelap begitu halaman digulir */
+.site-header.is-scrolled {
+  background-color: rgba(23, 15, 8, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Tautan lompat ke konten (tampak hanya saat difokuskan) */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  background-color: var(--amber);
+  color: var(--ink);
+  font-weight: 600;
+  transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Sembunyikan secara visual, tetap terbaca screen reader */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Kerangka section ---------- */
+.section {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 5.5rem 1.5rem 0;
+}
+
+.kicker {
+  margin-bottom: 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.section-lede {
+  max-width: 55ch;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.section-head {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.section-head .section-lede {
+  margin-inline: auto;
+}
+
+/* Tombol pada elemen <button> (rule .btn-join asli tidak diubah) */
+button.btn-join {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-join--block {
+  width: 100%;
+}
+
+/* ---------- Bagian: Tentang Kami ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.about-media {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--rust-dark), var(--ink)); /* cadangan offline */
+}
+
+.about-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Saat gambar gagal dimuat, gradasi + alt tetap tampil */
+.about-media.is-broken,
+.card-img.is-broken {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.about-copy .section-title {
+  color: var(--white);
+}
+
+.about-copy > p {
+  margin-top: 1.1rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.stat-number {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Bagian: Produk (paket makanan surplus) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.6rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+}
+
+.card-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, var(--rust-dark), var(--ink)); /* cadangan offline */
+}
+
+.card-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 2;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--amber);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.4rem;
+}
+
+.card-body h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.card-desc {
+  flex: 1;
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.card-price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 1.1rem 0 1.3rem;
+}
+
+.card-price-old {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.card-price {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+/* ---------- Bagian: Kontak ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.contact-info li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.contact-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(232, 163, 61, 0.12);
+  color: var(--amber);
+}
+
+.contact-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-info strong {
+  display: block;
+  font-weight: 600;
+}
+
+.contact-info span {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Formulir */
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field + .form-field {
+  margin-top: 1.3rem;
+}
+
+.form-field label {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--amber);
+  outline: none;
+}
+
+.form-field.has-error input,
+.form-field.has-error textarea {
+  border-color: var(--error);
+}
+
+.form-msg {
+  min-height: 1.2em;
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--error);
+}
+
+.form-success {
+  display: none;
+  margin-top: 1.2rem;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid rgba(232, 163, 61, 0.5);
+  border-radius: 10px;
+  background-color: rgba(232, 163, 61, 0.12);
+  color: var(--amber);
+  font-size: 0.95rem;
+}
+
+.form-success.is-visible {
+  display: block;
+}
+
+.form-note {
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.contact-form .btn-join {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+}
+
+/* ---------- Bagian: Join (keanggotaan) ---------- */
+.join-panel {
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 4.5rem);
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--rust), var(--rust-dark));
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.join-panel .section-lede {
+  margin-inline: auto;
+}
+
+.join-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  max-width: 860px;
+  margin: 2.6rem auto 0;
+}
+
+.join-benefits li {
+  padding: 1.1rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.join-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  max-width: 560px;
+  margin: 2.6rem auto 0;
+}
+
+.join-form .form-field {
+  flex: 1 1 300px;
+}
+
+.join-form .btn-join {
+  flex: none;
+  align-self: flex-start;
+}
+
+.join-panel .form-success {
+  max-width: 560px;
+  margin: 1.2rem auto 0;
+  text-align: left;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 5.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 3.2rem;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 0 1.5rem 2.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.footer-brand p {
+  margin-top: 0.9rem;
+  max-width: 30ch;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.footer-heading {
+  margin-bottom: 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-nav a {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.25s ease;
+}
+
+.footer-nav a:hover {
+  color: var(--amber);
+}
+
+.footer-social .socials {
+  margin-top: 0;
+}
+
+.footer-copy {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.6rem 1.5rem 2rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- Animasi muncul (reveal) ----------
+   Digerbang class "js" dari script.js sehingga tanpa JS
+   semua konten tetap terlihat. :where() dipakai agar
+   specificity rendah dan tidak menimpa efek hover kartu. */
+html.js :where(.reveal) {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+html.js :where(.reveal.is-visible) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.6rem;
+  z-index: 30;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid rgba(232, 163, 61, 0.5);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--white);
+  font-size: 0.92rem;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.toast.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Responsif tambahan (mobile) ---------- */
+@media (max-width: 900px) {
+  .section {
+    padding-top: 4rem;
+  }
+
+  .about-grid,
+  .contact-grid,
+  .footer-grid,
+  .join-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid,
+  .contact-grid {
+    gap: 2.2rem;
+  }
+
+  .stat-number {
+    font-size: 1.35rem;
+  }
+
+  .join-form .btn-join {
+    width: 100%;
+  }
+}
+
+/* Hormati preferensi pengurangan gerak (tambahan bagian baru) */
+@media (prefers-reduced-motion: reduce) {
+  html.js :where(.reveal) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Tambahan — Menu Buatan Sendiri
+   Kartu "tambah menu", kartu pengguna (dengan tombol hapus),
+   modal form, dan toast dengan aksi Undo.
+   ============================================================ */
+
+/* ---------- Kartu "tambah menu" di akhir grid produk ---------- */
+.card-add {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 220px;
+  padding: 1.5rem;
+  border: 2px dashed var(--line);
+  background-color: transparent;
+  color: var(--muted);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.card-add:hover,
+.card-add:focus-visible {
+  border-color: var(--amber);
+  color: var(--amber);
+  transform: translateY(-6px);
+}
+
+.card-add-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.card-add-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.card-add-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- Kartu pengguna ---------- */
+
+/* Ikon garpu sebagai pengganti gambar pada kartu tanpa URL gambar */
+.card-img-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--amber);
+  opacity: 0.8;
+}
+
+.card-img-empty svg {
+  height: 52px;
+  width: auto;
+}
+
+/* Tombol hapus di pojok kanan-atas kartu pengguna */
+.card-delete {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background-color: rgba(18, 12, 7, 0.7);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.card-delete:hover {
+  background-color: var(--error);
+  border-color: var(--error);
+}
+
+.card-delete svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Animasi singkat saat kartu baru ditambahkan */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card.is-new {
+  animation: pop 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 6, 3, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-panel {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  padding: 2.2rem 2rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background-color: var(--surface);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.3s ease;
+}
+
+.modal.is-open .modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.modal-close:hover {
+  background-color: var(--error);
+  border-color: var(--error);
+}
+
+.modal-close svg {
+  width: 13px;
+  height: 13px;
+}
+
+.modal-title {
+  padding-right: 2.5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.modal-lede {
+  margin: 0.5rem 0 1.6rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Dua kolom untuk field harga */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-row .form-field + .form-field {
+  margin-top: 0;
+}
+
+/* ---------- Toast dengan aksi (Undo) ---------- */
+.toast-action {
+  margin-left: 0.8rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--amber);
+  text-decoration: underline;
+  cursor: pointer;
+}
